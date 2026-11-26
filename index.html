@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare+ | Modern Clinic & Appointment Booking</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons via CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Top Emergency / Info Banner -->
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <span><i data-lucide="phone-call" class="icon-xs"></i> 24/7 Emergency Helpline: <strong>+1 (800) 555-0199</strong></span>
+            <span><i data-lucide="clock" class="icon-xs"></i> Mon - Sat: 8:00 AM - 9:00 PM | Sun: Emergency Only</span>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">
+                <div class="logo-icon"><i data-lucide="heart-pulse"></i></div>
+                <span>MediCare<strong>+</strong></span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#services">Services</a>
+                <a href="#doctors">Our Doctors</a>
+                <a href="#book">Book Appointment</a>
+                <a href="#my-appointments" id="openMyAppointmentsBtn">
+                    My Bookings <span class="badge" id="bookingCountBadge">0</span>
+                </a>
+                <button class="btn btn-outline btn-sm" id="openAdminBtn">
+                    <i data-lucide="shield-check" class="icon-sm"></i> Staff Portal
+                </button>
+            </nav>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <span class="pill-badge">Trusted Healthcare Since 2015</span>
+                <h1>Healthcare Made Simple, Fast &amp; Personal.</h1>
+                <p>Book in-clinic consultations or instant video tele-health visits with board-certified specialists in under 60 seconds. Real-time slot availability with zero waiting room hassle.</p>
+                <div class="hero-actions">
+                    <a href="#book" class="btn btn-primary btn-lg">
+                        <i data-lucide="calendar-plus" class="icon-sm"></i> Book Appointment Now
+                    </a>
+                    <a href="#doctors" class="btn btn-secondary btn-lg">Meet Our Specialists</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <strong>15+</strong>
+                        <span>Specialists</span>
+                    </div>
+                    <div class="stat">
+                        <strong>4.9/5</strong>
+                        <span>Patient Rating</span>
+                    </div>
+                    <div class="stat">
+                        <strong>Same-Day</strong>
+                        <span>Slots Available</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-card-wrapper">
+                <div class="quick-status-card">
+                    <div class="card-header">
+                        <h3><i data-lucide="sparkles" class="icon-sm text-primary"></i> Quick Check-In</h3>
+                        <span class="live-indicator"><span class="dot"></span> Live Slots Open</span>
+                    </div>
+                    <p class="text-muted">Need immediate care? Select a department below to jump straight to available slots today.</p>
+                    <div class="quick-dept-grid">
+                        <button class="quick-dept-btn" onclick="quickSelectDept('General Medicine')">
+                            <i data-lucide="stethoscope"></i>
+                            <span>General Checkup</span>
+                        </button>
+                        <button class="quick-dept-btn" onclick="quickSelectDept('Cardiology')">
+                            <i data-lucide="heart"></i>
+                            <span>Cardiology</span>
+                        </button>
+                        <button class="quick-dept-btn" onclick="quickSelectDept('Dermatology')">
+                            <i data-lucide="sun"></i>
+                            <span>Dermatology</span>
+                        </button>
+                        <button class="quick-dept-btn" onclick="quickSelectDept('Pediatrics')">
+                            <i data-lucide="baby"></i>
+                            <span>Pediatrics</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Modern Clinical Services</h2>
+                <p>Comprehensive outpatient care equipped with digital diagnostics and seamless follow-ups.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i data-lucide="video"></i></div>
+                    <h3>Tele-Health &amp; In-Clinic</h3>
+                    <p>Choose between physical clinic visits or encrypted HD video consultations from home.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i data-lucide="file-text"></i></div>
+                    <h3>Digital Prescriptions</h3>
+                    <p>Instant e-prescriptions and lab reports accessible right from your booking confirmation.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i data-lucide="bell-ring"></i></div>
+                    <h3>Smart Reminders</h3>
+                    <p>Automated calendar invites and WhatsApp/SMS reminders so you never miss a checkup.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i data-lucide="credit-card"></i></div>
+                    <h3>Transparent Pricing</h3>
+                    <p>Clear consultation fees upfront with insurance support and pay-at-clinic options.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Directory Section -->
+    <section id="doctors" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Find Your Specialist</h2>
+                <p>Filter by department or search by doctor name to book directly.</p>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="filter-bar">
+                <div class="search-box">
+                    <i data-lucide="search" class="icon-sm"></i>
+                    <input type="text" id="doctorSearchInput" placeholder="Search doctor by name or specialty...">
+                </div>
+                <div class="filter-pills" id="departmentFilters">
+                    <button class="filter-pill active" data-dept="All">All Departments</button>
+                    <button class="filter-pill" data-dept="General Medicine">General Medicine</button>
+                    <button class="filter-pill" data-dept="Cardiology">Cardiology</button>
+                    <button class="filter-pill" data-dept="Dermatology">Dermatology</button>
+                    <button class="filter-pill" data-dept="Pediatrics">Pediatrics</button>
+                    <button class="filter-pill" data-dept="Dentistry">Dentistry</button>
+                </div>
+            </div>
+
+            <!-- Doctors Grid (Populated by script.js) -->
+            <div class="doctors-grid" id="doctorsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Appointment Booking Section -->
+    <section id="book" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Book Your Appointment</h2>
+                <p>Complete the 3 simple steps below. Double-booked slots are automatically locked.</p>
+            </div>
+
+            <div class="booking-container">
+                <form id="bookingForm" class="booking-form">
+                    <!-- Step 1: Consultation Type & Doctor -->
+                    <div class="form-step">
+                        <h3><span class="step-num">1</span> Select Specialist &amp; Visit Mode</h3>
+                        
+                        <div class="visit-mode-toggle">
+                            <label class="mode-option">
+                                <input type="radio" name="visitMode" value="In-Clinic Visit" checked>
+                                <span class="mode-card">
+                                    <i data-lucide="building-2"></i>
+                                    <div>
+                                        <strong>In-Clinic Visit</strong>
+                                        <small>Visit our medical center</small>
+                                    </div>
+                                </span>
+                            </label>
+                            <label class="mode-option">
+                                <input type="radio" name="visitMode" value="Video Consultation">
+                                <span class="mode-card">
+                                    <i data-lucide="video"></i>
+                                    <div>
+                                        <strong>Video Consultation</strong>
+                                        <small>Online HD tele-health call</small>
+                                    </div>
+                                </span>
+                            </label>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="deptSelect">Department *</label>
+                                <select id="deptSelect" required>
+                                    <option value="">-- Choose Department --</option>
+                                    <option value="General Medicine">General Medicine</option>
+                                    <option value="Cardiology">Cardiology</option>
+                                    <option value="Dermatology">Dermatology</option>
+                                    <option value="Pediatrics">Pediatrics</option>
+                                    <option value="Dentistry">Dentistry</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="doctorSelect">Select Doctor *</label>
+                                <select id="doctorSelect" required>
+                                    <option value="">-- Choose Doctor --</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Date & Live Time Slots -->
+                    <div class="form-step">
+                        <h3><span class="step-num">2</span> Choose Date &amp; Available Time Slot</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="appointmentDate">Preferred Date *</label>
+                                <input type="date" id="appointmentDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Consultation Fee</label>
+                                <div class="fee-display" id="feeDisplay">Select a doctor to view fee</div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Available Time Slots * <small class="text-muted">(Greyed-out slots are already booked)</small></label>
+                            <div class="slots-grid" id="timeSlotsGrid">
+                                <p class="text-muted">Please select a doctor and date first to view live time slots.</p>
+                            </div>
+                            <input type="hidden" id="selectedTimeSlot" required>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Patient Details -->
+                    <div class="form-step">
+                        <h3><span class="step-num">3</span> Patient Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="patientName">Full Name *</label>
+                                <input type="text" id="patientName" placeholder="e.g., Sarah Jenkins" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="patientPhone">Phone / WhatsApp Number *</label>
+                                <input type="tel" id="patientPhone" placeholder="e.g., +1 234 567 8900" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="patientEmail">Email Address (for receipt &amp; reminder) *</label>
+                                <input type="email" id="patientEmail" placeholder="sarah@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="patientAge">Patient Age &amp; Gender *</label>
+                                <input type="text" id="patientAge" placeholder="e.g., 32 / Female" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="symptoms">Reason for Visit / Symptoms (Optional)</label>
+                            <textarea id="symptoms" rows="3" placeholder="Briefly describe your symptoms, allergies, or reason for visit..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block btn-lg">
+                            <i data-lucide="check-circle" class="icon-sm"></i> Confirm Appointment
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <a href="#" class="logo footer-logo">
+                    <div class="logo-icon"><i data-lucide="heart-pulse"></i></div>
+                    <span>MediCare<strong>+</strong></span>
+                </a>
+                <p>Delivering compassionate, modern healthcare with zero waiting times. Easy online scheduling for families and individuals.</p>
+            </div>
+            <div>
+                <h4>Clinic Location</h4>
+                <p>120 Health Avenue, Medical District<br>Suite 400, New York, NY 10001</p>
+                <p><strong>Email:</strong> care@medicareplus.example</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#doctors">Specialists</a></li>
+                    <li><a href="#book">Book Appointment</a></li>
+                    <li><a href="#" onclick="document.getElementById('openAdminBtn').click(); return false;">Staff Admin Login</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 MediCare+ Clinic. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Booking Confirmation Modal -->
+    <div class="modal-overlay" id="confirmationModal">
+        <div class="modal-card">
+            <div class="modal-success-icon"><i data-lucide="check"></i></div>
+            <h2>Appointment Confirmed!</h2>
+            <p class="text-muted">Your slot has been reserved. Save your booking reference ID below.</p>
+            
+            <div class="receipt-box" id="receiptDetails"></div>
+
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="downloadReceipt()">
+                    <i data-lucide="download" class="icon-sm"></i> Download Slip
+                </button>
+                <button class="btn btn-success" id="whatsappShareBtn">
+                    <i data-lucide="message-circle" class="icon-sm"></i> Send to WhatsApp
+                </button>
+                <button class="btn btn-primary" onclick="closeModal('confirmationModal')">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Patient "My Bookings" Modal -->
+    <div class="modal-overlay" id="myAppointmentsModal">
+        <div class="modal-card modal-lg">
+            <div class="modal-header-bar">
+                <h2><i data-lucide="calendar-check" class="icon-sm"></i> My Booked Appointments</h2>
+                <button class="close-btn" onclick="closeModal('myAppointmentsModal')">&times;</button>
+            </div>
+            <div class="search-booking-bar">
+                <input type="text" id="lookupPhoneInput" placeholder="Filter by phone number or Booking ID...">
+            </div>
+            <div id="patientBookingsList" class="bookings-list"></div>
+        </div>
+    </div>
+
+    <!-- Staff / Doctor Admin Dashboard Modal -->
+    <div class="modal-overlay" id="adminModal">
+        <div class="modal-card modal-xl">
+            <div class="modal-header-bar">
+                <h2><i data-lucide="shield" class="icon-sm"></i> Clinic Staff &amp; Doctor Dashboard</h2>
+                <button class="close-btn" onclick="closeModal('adminModal')">&times;</button>
+            </div>
+
+            <!-- Simple PIN Login for Staff -->
+            <div id="adminLoginSection" class="admin-login-box">
+                <p>Enter Staff PIN to manage clinic appointments and patient queue.</p>
+                <p class="text-muted"><small>(Demo PIN: <strong>1234</strong>)</small></p>
+                <div class="pin-row">
+                    <input type="password" id="adminPinInput" placeholder="Enter PIN (1234)" maxlength="6">
+                    <button class="btn btn-primary" onclick="verifyAdminPin()">Unlock Dashboard</button>
+                </div>
+                <p id="pinError" class="error-text"></p>
+            </div>
+
+            <!-- Admin Dashboard Content -->
+            <div id="adminDashboardContent" style="display: none;">
+                <div class="admin-stats-row">
+                    <div class="admin-stat-box">
+                        <span class="label">Total Bookings</span>
+                        <strong id="adminTotalCount">0</strong>
+                    </div>
+                    <div class="admin-stat-box">
+                        <span class="label">Confirmed / Upcoming</span>
+                        <strong id="adminConfirmedCount" class="text-success">0</strong>
+                    </div>
+                    <div class="admin-stat-box">
+                        <span class="label">Completed</span>
+                        <strong id="adminCompletedCount" class="text-primary">0</strong>
+                    </div>
+                    <div class="admin-stat-box">
+                        <span class="label">Est. Revenue</span>
+                        <strong id="adminRevenueCount">$0</strong>
+                    </div>
+                </div>
+
+                <div class="admin-toolbar">
+                    <input type="text" id="adminSearchInput" placeholder="Search patient, doctor, or ID...">
+                    <select id="adminStatusFilter">
+                        <option value="All">All Statuses</option>
+                        <option value="Confirmed">Confirmed</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                    <button class="btn btn-outline btn-sm" onclick="exportAppointmentsCSV()">
+                        <i data-lucide="file-spreadsheet" class="icon-sm"></i> Export CSV
+                    </button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Date &amp; Time</th>
+                                <th>Patient</th>
+                                <th>Doctor &amp; Mode</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminBookingsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
